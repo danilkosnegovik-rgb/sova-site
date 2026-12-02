@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Админ-панель — С·О·В·А</title>
+  <link rel="icon" href="/assets/owl.png">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <!-- Экран входа -->
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <img src="/assets/owl.png" alt="СОВА">
+        <div>
+          <b>С·О·В·А</b>
+          <small>Админ-панель сайта</small>
+        </div>
+      </div>
+      <h1>Вход в управление сайтом</h1>
+      <p class="muted">Локальный режим (`server.py`) или PHP-хостинг Sprinthost. Пароль защищён PBKDF2-SHA256 + HMAC.</p>
+      <form id="loginForm" autocomplete="on">
+        <label>
+          <span>Логин</span>
+          <input type="text" id="loginInput" name="username" required autocomplete="username" placeholder="admin">
+        </label>
+        <label>
+          <span>Пароль</span>
+          <input type="password" id="passwordInput" name="password" required autocomplete="current-password" placeholder="••••••••">
+        </label>
+        <div id="loginError" class="alert error" hidden></div>
+        <button type="submit" class="btn primary full" id="loginBtn">Войти</button>
+      </form>
+      <div class="auth-divider"><span>или</span></div>
+      <button type="button" class="btn ghost full" id="openGithubModeBtn">Войти в режиме GitHub API (без PHP)</button>
+      <p class="auth-hint"><a href="/" target="_blank">← Открыть сам сайт С·О·В·А</a></p>
+    </div>
+  </div>
+
+  <!-- Основной интерфейс админки -->
+  <div id="appShell" class="app-shell" hidden>
+    <header class="topbar">
+      <div class="topbar-left">
+        <img src="/assets/owl.png" alt="СОВА" class="topbar-logo">
+        <div>
+          <strong>С·О·В·А — Админ-панель</strong>
+          <small id="modeBadge">Режим: Локальный / PHP</small>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a href="/" target="_blank" class="btn ghost sm">Открыть сайт ↗</a>
+        <span id="currentUserBadge" class="user-badge"></span>
+        <button type="button" class="btn ghost sm" id="logoutBtn">Выйти</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab active" data-tab="photos">📷 Фотографии (WebP)</button>
+      <button type="button" class="tab" data-tab="works">🖼 Галерея работ</button>
+      <button type="button" class="tab" data-tab="content">✏️ Тексты, цены и услуги</button>
+      <button type="button" class="tab" data-tab="settings">⚙️ Настройки и пароль</button>
+    </nav>
+
+    <main class="container">
+      <!-- ВКЛАДКА 1: ФОТОГРАФИИ (WEBP) -->
+      <section class="panel active" id="tab-photos">
+        <div class="panel-head">
+          <div>
+            <h2>Фотографии сайта и конвертация в WebP</h2>
+            <p class="muted">Любое фото (JPG, PNG, WebP) автоматически сжимается и конвертируется в WebP прямо в браузере перед загрузкой.</p>
+          </div>
+          <div class="webp-controls">
+            <label>
+              <span>Качество WebP: <strong id="webpQualityVal">82%</strong></span>
+              <input type="range" id="webpQuality" min="50" max="95" value="82">
+            </label>
+            <label>
+              <span>Макс. ширина:</span>
+              <select id="webpMaxWidth">
+                <option value="1200">1200 px</option>
+                <option value="1600" selected>1600 px</option>
+                <option value="1920">1920 px</option>
+                <option value="2400">2400 px</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div id="photoSlotsGrid" class="photo-grid"></div>
+      </section>
+
+      <!-- ВКЛАДКА 2: ГАЛЕРЕЯ РАБОТ -->
+      <section class="panel" id="tab-works">
+        <div class="panel-head">
+          <div>
+            <h2>Галерея «Наши работы» (works.json)</h2>
+            <p class="muted">Добавляйте новые фото (автоматически конвертируются в WebP), меняйте порядок, заголовки, описания или постеры видео.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn ghost" id="addWorkBtn">+ Добавить работу</button>
+            <button type="button" class="btn primary" id="saveWorksBtn">Сохранить галерею</button>
+          </div>
+        </div>
+        <div id="worksList" class="works-list"></div>
+      </section>
+
+      <!-- ВКЛАДКА 3: ТЕКСТЫ, ЦЕНЫ, УСЛУГИ, КОНТАКТЫ -->
+      <section class="panel" id="tab-content">
+        <div class="panel-head">
+          <div>
+            <h2>Редактор текстов, цен, услуг и контактов</h2>
+            <p class="muted">Изменения сохраняются в <code>index.html</code>. Перед каждым сохранением автоматически создаётся резервная копия в <code>.backups/</code>.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn ghost" id="reloadContentBtn">Перезагрузить из файла</button>
+            <button type="button" class="btn primary" id="saveContentBtn">Сохранить изменения на сайт</button>
+          </div>
+        </div>
+
+        <div class="subtabs">
+          <button type="button" class="subtab active" data-subtab="hero">Первый экран и SEO</button>
+          <button type="button" class="subtab" data-subtab="prices">Карточки услуг и цены</button>
+          <button type="button" class="subtab" data-subtab="dialogs">Окна «Подробнее» (9 услуг)</button>
+          <button type="button" class="subtab" data-subtab="sections">Разделы и FAQ</button>
+          <button type="button" class="subtab" data-subtab="contacts">Контакты и подвал</button>
+        </div>
+
+        <div id="contentEditorArea" class="content-editor"></div>
+      </section>
+
+      <!-- ВКЛАДКА 4: НАСТРОЙКИ -->
+      <section class="panel" id="tab-settings">
+        <div class="settings-grid">
+          <div class="card">
+            <h3>Режим сохранения</h3>
+            <p class="muted">Локально (<code>server.py</code>) и на Sprinthost используйте режим «Сервер». Для работы напрямую с GitHub — режим «GitHub API».</p>
+            <label>
+              <span>Режим работы</span>
+              <select id="storageMode">
+                <option value="server">Локальный / PHP-сервер (рекомендуется)</option>
+                <option value="github">GitHub API (коммит прямо в репозиторий)</option>
+              </select>
+            </label>
+            <div id="githubSettingsBox" hidden>
+              <label>
+                <span>Репозиторий (owner/repo)</span>
+                <input type="text" id="ghRepo" value="danilkosnegovik-rgb/sova-site">
+              </label>
+              <label>
+                <span>Ветка</span>
+                <input type="text" id="ghBranch" value="main">
+              </label>
+              <label>
+                <span>GitHub Personal Access Token (хранится только в вашем браузере)</span>
+                <input type="password" id="ghToken" placeholder="github_pat_...">
+              </label>
+            </div>
+            <button type="button" class="btn primary" id="saveSettingsBtn">Сохранить режим</button>
+          </div>
+
+          <div class="card">
+            <h3>Смена логина и пароля (.env)</h3>
+            <p class="muted">Работает в режиме «Локальный / PHP-сервер». Новый пароль сохраняется только в виде хеша PBKDF2-SHA256.</p>
+            <form id="changeCredsForm">
+              <label>
+                <span>Текущий пароль</span>
+                <input type="password" id="curPassword" required>
+              </label>
+              <label>
+                <span>Новый логин (от 3 символов)</span>
+                <input type="text" id="newLogin" required minlength="3" placeholder="admin">
+              </label>
+              <label>
+                <span>Новый пароль (от 8 символов)</span>
+                <input type="password" id="newPassword" required minlength="8">
+              </label>
+              <label>
+                <span>Повторите новый пароль</span>
+                <input type="password" id="newPassword2" required minlength="8">
+              </label>
+              <button type="submit" class="btn primary">Обновить логин и пароль</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

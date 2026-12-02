@@ -1,0 +1,17 @@
+DirectoryIndex index.html
+Options -Indexes
+AddType video/mp4 .mp4
+AddType video/webm .webm
+
+# Защита секретов и служебных файлов
+<FilesMatch "(^\.env|^\.gitignore|server\.py|AGENTS\.md|\.bak$)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+RedirectMatch 403 ^/(\.git|\.agents|\.backups)/
