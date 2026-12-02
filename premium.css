@@ -1,0 +1,769 @@
+/* ==========================================================================
+   С·О·В·А — Premium Visual Layer (Onest + Manrope, Liquid Glass, Bento,
+   Hidden Scrollbars, Animated Original Logo, Tabbed Modals & Calculator)
+   Не ломает refresh.css и сохраняет все оригинальные тексты и бренд.
+   ========================================================================== */
+
+:root {
+  --font-display: 'Onest', 'Philosopher', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --glass-bg: rgba(244, 240, 233, 0.78);
+  --glass-card: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(7, 85, 100, 0.14);
+  --shadow-soft: 0 12px 34px rgba(18, 60, 69, 0.08);
+  --shadow-hover: 0 18px 44px rgba(7, 85, 100, 0.15);
+}
+
+/* 1. Убираем видимые полосы прокрутки везде (прокрутка колесом/пальцем остаётся) */
+html, body, dialog, .service-dialog, .sova-extras-scroll, .sova-modal-panel, * {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+dialog::-webkit-scrollbar,
+.service-dialog::-webkit-scrollbar,
+.sova-extras-scroll::-webkit-scrollbar,
+.sova-modal-panel::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+body {
+  font-family: var(--font-body);
+  overflow-x: clip;
+  background:
+    radial-gradient(900px 520px at 88% 6%, rgba(238, 116, 31, 0.07), transparent 62%),
+    radial-gradient(840px 520px at 10% 18%, rgba(7, 85, 100, 0.06), transparent 60%),
+    var(--paper);
+}
+
+h1, h2, h3, h4, .brand b, .service-price, .calc-total-num {
+  font-family: var(--font-display);
+}
+h1 {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+}
+h2 {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* 2. Плавающая стеклянная шапка + живой оригинальный логотип с кольцом прогресса */
+header {
+  position: sticky;
+  top: 10px;
+  z-index: 40;
+  background: transparent !important;
+  border-bottom: none !important;
+  backdrop-filter: none !important;
+  padding: 6px 0;
+  transition: transform 0.3s ease;
+}
+header .wrap {
+  background: var(--glass-bg);
+  border: 1px solid rgba(7, 85, 100, 0.13);
+  border-radius: 999px;
+  padding: 0 22px;
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: 0 10px 30px rgba(18, 60, 69, 0.08);
+  transition: box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+header.is-scrolled .wrap {
+  background: rgba(244, 240, 233, 0.9);
+  box-shadow: 0 14px 36px rgba(18, 60, 69, 0.14);
+  border-color: rgba(7, 85, 100, 0.2);
+}
+nav {
+  min-height: 70px !important;
+}
+
+/* Контейнер оригинального логотипа owl.png (аккуратный плоский вид с тонким кольцом прогресса) */
+.brand {
+  position: relative;
+}
+.brand-owl-ring {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 54px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 4px 14px rgba(7, 85, 100, 0.12);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.brand:hover .brand-owl-ring {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(238, 116, 31, 0.2);
+}
+.brand-owl-ring svg.owl-progress-svg {
+  position: absolute;
+  inset: -2px;
+  width: 58px;
+  height: 58px;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+.brand-owl-ring .owl-progress-track {
+  fill: none;
+  stroke: rgba(7, 85, 100, 0.12);
+  stroke-width: 2.5;
+}
+.brand-owl-ring .owl-progress-bar {
+  fill: none;
+  stroke: url(#sovaRingGrad);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.12s linear;
+}
+.brand-owl-ring img {
+  width: 38px !important;
+  height: 38px !important;
+  object-fit: contain;
+  position: relative;
+  z-index: 1;
+}
+
+.navlinks a:not(.btn) {
+  position: relative;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+.navlinks a:not(.btn)::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -5px;
+  height: 2px;
+  background: var(--orange);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.navlinks a:not(.btn):hover { color: var(--teal); }
+.navlinks a:not(.btn):hover::after { transform: scaleX(1); }
+
+.btn {
+  border-radius: 999px !important;
+  font-family: var(--font-body);
+  font-weight: 700;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.2s ease !important;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(7, 85, 100, 0.22);
+}
+.btn.orange:hover {
+  box-shadow: 0 10px 24px rgba(238, 116, 31, 0.32);
+}
+
+/* 3. Первый экран — 3D-параллакс и левитация оригинальной совы hero.webp */
+.hero {
+  padding: 40px 0 54px;
+}
+.hero-art {
+  border-radius: 36px !important;
+  box-shadow: 0 24px 60px rgba(18, 60, 69, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  transform-style: preserve-3d;
+  perspective: 900px;
+  overflow: visible !important;
+  background: linear-gradient(145deg, #f9f6f0, #e6e0d5) !important;
+}
+.hero-art picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 36px;
+  overflow: hidden;
+}
+.hero-art img {
+  will-change: transform;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-float-badges {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: -18px;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  z-index: 4;
+  pointer-events: none;
+}
+.hero-glass-pill {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(7, 85, 100, 0.14);
+  border-radius: 16px;
+  padding: 11px 15px;
+  box-shadow: 0 12px 28px rgba(18, 60, 69, 0.12);
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--dark);
+}
+.hero-glass-pill strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--teal);
+  margin-top: 2px;
+}
+
+/* 4. Bento-карточки и плавное появление (Scroll Reveal) */
+.service, .service-card, .care-card, .guarantee-card, .process-step, .contract-card, .work-card, .faq details {
+  border-radius: 20px !important;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.25s ease;
+}
+.service:hover, .service-card:hover, .care-card:hover, .guarantee-card:hover, .work-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+.sova-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sova-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 5. Премиальные модальные окна (Liquid Glass + вкладки без лишнего скролла) */
+dialog.service-dialog {
+  width: min(1020px, calc(100vw - 24px)) !important;
+  max-width: 1020px !important;
+  max-height: 92dvh !important;
+  padding: 0 !important;
+  border-radius: 24px !important;
+  border: 1px solid rgba(7, 85, 100, 0.18) !important;
+  background: rgba(244, 240, 233, 0.96) !important;
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  box-shadow: 0 30px 90px rgba(10, 38, 45, 0.32) !important;
+  overflow: hidden !important;
+}
+dialog.service-dialog::backdrop {
+  background: rgba(12, 42, 49, 0.56) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+dialog.service-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: sovaModalIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes sovaModalIn {
+  from { opacity: 0; transform: scale(0.96) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.sova-modal-shell {
+  display: flex;
+  flex-direction: column;
+  max-height: 92dvh;
+  overflow: hidden;
+}
+.sova-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 24px 14px;
+  border-bottom: 1px solid rgba(7, 85, 100, 0.12);
+  background: rgba(255, 255, 255, 0.65);
+  flex-shrink: 0;
+}
+.sova-modal-head-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.sova-modal-head h2 {
+  margin: 0;
+  font-size: clamp(20px, 2.4vw, 28px);
+  line-height: 1.15;
+  color: var(--dark);
+}
+.sova-modal-price-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--teal);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+}
+.sova-modal-close {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(7, 85, 100, 0.18);
+  background: #fff;
+  color: var(--dark);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background 0.18s, transform 0.18s;
+}
+.sova-modal-close:hover {
+  background: var(--orange);
+  color: #fff;
+  border-color: var(--orange);
+  transform: rotate(90deg);
+}
+
+.sova-modal-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 12px 24px;
+  background: rgba(255, 255, 255, 0.45);
+  border-bottom: 1px solid rgba(7, 85, 100, 0.1);
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+.sova-mtab {
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(7, 85, 100, 0.18);
+  background: #fff;
+  color: var(--dark);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+.sova-mtab:hover { border-color: var(--teal); color: var(--teal); }
+.sova-mtab.active {
+  background: var(--teal);
+  color: #fff;
+  border-color: var(--teal);
+  box-shadow: 0 6px 16px rgba(7, 85, 100, 0.24);
+}
+.sova-mtab.calc-tab.active {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #1f1208;
+  box-shadow: 0 6px 16px rgba(238, 116, 31, 0.28);
+}
+
+.sova-modal-body {
+  padding: 18px 24px 20px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+}
+.sova-modal-panel { display: none; }
+.sova-modal-panel.active { display: block; }
+
+/* Подвкладки зон (Комнаты / Кухня / Ванная / Прихожая) */
+.sova-zone-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.sova-zpill {
+  padding: 7px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(7, 85, 100, 0.16);
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--dark);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.sova-zpill.active {
+  background: var(--dark);
+  color: #fff;
+  border-color: var(--dark);
+}
+.sova-zone-card {
+  display: none;
+  background: var(--glass-card);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  padding: 18px 20px;
+}
+.sova-zone-card.active { display: block; }
+.sova-zone-card ul {
+  margin: 0;
+  padding-left: 18px;
+  columns: 2;
+  column-gap: 28px;
+}
+.sova-zone-card li {
+  break-inside: avoid;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 5px 0;
+}
+.sova-zone-card li::marker { color: var(--orange); }
+
+/* 6. Калькулятор и доп. услуги (в модалках и на главной) */
+.sova-calc-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+  align-items: start;
+}
+.sova-extras-wrap {
+  position: relative;
+}
+.sova-extras-scroll {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  max-height: 46dvh;
+  overflow-y: auto;
+  padding-right: 2px;
+  padding-bottom: 16px;
+}
+.sova-extra-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(7, 85, 100, 0.14);
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+.sova-extra-card.is-selected {
+  border-color: var(--orange);
+  background: #fff9f3;
+  box-shadow: 0 6px 16px rgba(238, 116, 31, 0.14);
+}
+.sova-extra-info { min-width: 0; flex: 1; }
+.sova-extra-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--dark);
+  line-height: 1.3;
+}
+.sova-extra-price {
+  font-size: 12.5px;
+  color: var(--teal);
+  font-weight: 700;
+  margin-top: 2px;
+}
+.sova-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f0f4f3;
+  border-radius: 999px;
+  padding: 3px;
+  flex-shrink: 0;
+}
+.sova-stepper button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: #fff;
+  color: var(--dark);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.sova-stepper button:hover { background: var(--teal); color: #fff; }
+.sova-stepper span {
+  min-width: 22px;
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.sova-badge-eval {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e8eeec;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.sova-calc-box {
+  background: #fff;
+  border: 1.5px solid rgba(7, 85, 100, 0.2);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: var(--shadow-soft);
+}
+.sova-calc-box h4 {
+  margin: 0 0 12px;
+  font-size: 17px;
+  color: var(--dark);
+}
+.sova-area-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.sova-area-input {
+  width: 92px;
+  padding: 6px 10px;
+  border: 1px solid rgba(7, 85, 100, 0.25);
+  border-radius: 10px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--teal);
+  text-align: center;
+}
+.sova-range {
+  width: 100%;
+  accent-color: var(--orange);
+  cursor: pointer;
+  margin-bottom: 14px;
+}
+.sova-submode-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.sova-submode-btn {
+  width: 100%;
+  text-align: left;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(7, 85, 100, 0.2);
+  background: #f4f7f6;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--dark);
+  transition: all 0.16s ease;
+}
+.sova-submode-btn:hover {
+  border-color: var(--teal);
+}
+.sova-submode-btn.active {
+  background: var(--teal);
+  color: #fff;
+  border-color: var(--teal);
+}
+.sova-breakdown {
+  font-size: 13px;
+  color: var(--muted);
+  border-top: 1px solid rgba(7, 85, 100, 0.1);
+  border-bottom: 1px solid rgba(7, 85, 100, 0.1);
+  padding: 10px 0;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.sova-breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sova-total-line {
+  margin-bottom: 6px;
+}
+.sova-total-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.calc-total-num {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--teal);
+  line-height: 1.15;
+}
+.sova-min-hint {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 4px 0 12px;
+  line-height: 1.4;
+}
+
+/* Панель выбора канала отправки (без имени Ольга, 5 каналов + Копировать) */
+.sova-send-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+.sova-channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.sova-ch-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(7, 85, 100, 0.2);
+  background: #f6f8f7;
+  color: var(--dark);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.sova-ch-btn:hover {
+  background: var(--teal);
+  color: #fff;
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+.sova-ch-btn.copy-btn {
+  background: #fff4eb;
+  border-color: rgba(238, 116, 31, 0.45);
+  color: #8a3d05;
+}
+.sova-ch-btn.copy-btn:hover {
+  background: var(--orange);
+  color: #fff;
+  border-color: var(--orange);
+}
+.sova-ch-notice {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #edf7f3;
+  color: #155c3c;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* Отдельный блок калькулятора на главной странице */
+.calc-section {
+  padding: 58px 0;
+  background: linear-gradient(180deg, rgba(7, 85, 100, 0.04), rgba(238, 116, 31, 0.04));
+}
+.calc-service-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.calc-svc-btn {
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(7, 85, 100, 0.18);
+  background: #fff;
+  color: var(--dark);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.calc-svc-btn:hover { border-color: var(--teal); color: var(--teal); }
+.calc-svc-btn.active {
+  background: var(--teal);
+  color: #fff;
+  border-color: var(--teal);
+  box-shadow: 0 6px 16px rgba(7, 85, 100, 0.22);
+}
+
+/* Галерея «Наши работы»: 1 главное видео на главной + модалка со всеми фото и видео */
+#works-grid.works-featured-mode {
+  display: grid !important;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 24px;
+  align-items: stretch;
+}
+.works-more-card {
+  background: var(--glass-card);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  box-shadow: var(--shadow-soft);
+}
+.works-more-card h3 {
+  margin: 0 0 12px;
+  font-size: clamp(22px, 2.3vw, 28px);
+  line-height: 1.18;
+}
+.works-more-desc {
+  margin: 0 0 22px;
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.works-modal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 18px;
+}
+.works-modal-grid .work-card {
+  background: #fff;
+  border: 1px solid var(--glass-border);
+  overflow: hidden;
+}
+.works-modal-grid .work-media video,
+.works-modal-grid .work-media img {
+  width: 100%;
+  max-height: 240px;
+  object-fit: cover;
+  display: block;
+  background: #111;
+}
+.works-modal-grid .work-copy {
+  padding: 14px 16px;
+}
+.works-modal-grid .work-copy h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+.works-modal-grid .work-copy p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+@media (max-width: 860px) {
+  #works-grid.works-featured-mode { grid-template-columns: 1fr; }
+  header { top: 6px; }
+  header .wrap { border-radius: 22px; padding: 0 14px; }
+  .hero-float-badges { position: static; margin-top: 12px; }
+  .sova-zone-card ul { columns: 1; }
+  .sova-calc-grid { grid-template-columns: 1fr; }
+  .sova-extras-scroll { max-height: 32dvh; }
+  .sova-modal-head, .sova-modal-tabs, .sova-modal-body { padding-left: 14px; padding-right: 14px; }
+}
