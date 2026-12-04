@@ -118,8 +118,9 @@
         if (progressBar) {
           progressBar.style.strokeDashoffset = (circumference * (1 - ratio)).toFixed(1);
         }
-        if (heroImg && y < 700) {
-          heroImg.style.transform = `translateY(${(y * 0.06).toFixed(1)}px) scale(1.03)`;
+        if (heroImg && y < 900) {
+          const zoom = 1 + Math.min(0.18, (y / 700) * 0.18);
+          heroImg.style.transform = `scale(${zoom.toFixed(3)})`;
         }
         ticking = false;
       });
@@ -418,7 +419,26 @@
       showNotice('Расчёт скопирован в буфер обмена!');
     });
 
+    // Мобильный переключатель внутри калькулятора (чтобы не было скомкано на телефоне)
+    const mobSwitch = document.createElement('div');
+    mobSwitch.className = 'sova-calc-mob-switch';
+    mobSwitch.innerHTML = `
+      <button type="button" class="sova-cmob-btn active" data-pane="calc">Расчёт цены</button>
+      <button type="button" class="sova-cmob-btn" data-pane="extras">Доп. услуги${extras.length ? ` (${extras.length})` : ''}</button>
+    `;
+    grid.classList.add('mob-show-calc');
+    mobSwitch.querySelectorAll('.sova-cmob-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        mobSwitch.querySelectorAll('.sova-cmob-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const showExtras = btn.dataset.pane === 'extras';
+        grid.classList.toggle('mob-show-extras', showExtras);
+        grid.classList.toggle('mob-show-calc', !showExtras);
+      });
+    });
+
     recalc();
+    if (extras.length) grid.append(mobSwitch);
     grid.append(left, right);
     return grid;
   }
@@ -549,11 +569,11 @@
           card.appendChild(exclUl.cloneNode(true));
           exclWrap.appendChild(card);
           notes.forEach((n) => exclWrap.appendChild(n));
-          addTab('Что не входит', exclWrap);
+          addTab('Не входит', exclWrap);
         }
 
-        // Вкладка 3 — «Доп. услуги и расчёт» (все 12-20 позиций + калькулятор)
-        addTab(`Доп. услуги и расчёт (${parsedExtras.length})`, createCalculatorUI(id, parsedExtras), 'calc-tab');
+        // Вкладка 3 — «Калькулятор» (все 12-20 позиций + калькулятор)
+        addTab('Калькулятор', createCalculatorUI(id, parsedExtras), 'calc-tab');
       } else if (exclUl) {
         // Коммерческая услуга со структурой «Что входит» / «Что не входит» (+ опционально доп. работы)
         const incH3 = allH3.find((h) => /входит/i.test(h.textContent) && !/не входит/i.test(h.textContent));
@@ -572,10 +592,9 @@
         exclCard.appendChild(exclUl.cloneNode(true));
         exclWrap.appendChild(exclCard);
         notes.forEach((n) => exclWrap.appendChild(n));
-        addTab('Что не входит', exclWrap);
+        addTab('Не входит', exclWrap);
 
-        const calcLabel = parsedExtras.length ? `Доп. услуги и расчёт (${parsedExtras.length})` : 'Калькулятор расчёта';
-        addTab(calcLabel, createCalculatorUI(id, parsedExtras), 'calc-tab');
+        addTab('Калькулятор', createCalculatorUI(id, parsedExtras), 'calc-tab');
       } else {
         // Коммерческая / промышленная услуга без разделения
         const infoWrap = document.createElement('div');

@@ -9,8 +9,8 @@
         {
           "key": "746311df-e751-4258-b7c7-fa72a61e2dc2",
           "type": "video/mp4",
-          "url": "/assets/sova-kitchen-work.mp4",
-          "poster": "/assets/sova-kitchen-poster.webp"
+          "url": "assets/sova-kitchen-work.mp4",
+          "poster": "assets/sova-kitchen-poster.webp"
         }
       ]
     },
@@ -23,8 +23,8 @@
         {
           "key": "c8605bb5-b1aa-4734-8572-7b41bc7d88ea",
           "type": "video/mp4",
-          "url": "/assets/sova-warehouse-new-voice.mp4",
-          "poster": "/assets/sova-warehouse-new-poster.webp"
+          "url": "assets/sova-warehouse-new-voice.mp4",
+          "poster": "assets/sova-warehouse-new-poster.webp"
         }
       ]
     },
@@ -37,8 +37,8 @@
         {
           "key": "sova-production.mp4",
           "type": "video/mp4",
-          "url": "/assets/sova-production.mp4",
-          "poster": "/assets/sova-production-poster.webp"
+          "url": "assets/sova-production.mp4",
+          "poster": "assets/sova-production-poster.webp"
         }
       ]
     }

@@ -92,7 +92,7 @@
     return dlg;
   }
 
-  fetch('/works.json?t=' + Date.now(), { cache: 'no-store' })
+  fetch('works.json?t=' + Date.now(), { cache: 'no-store' })
     .then((r) => {
       if (!r.ok) throw Error();
       return r.json();
@@ -107,28 +107,30 @@
         return;
       }
 
-      // На главной странице показываем одно главное видео
+      // На главной странице показываем одно главное видео, а кнопку «Наши работы» ставим сверху сбоку от заголовка
       grid.classList.add('works-featured-mode');
       const featured = buildWorkCard(works[0]);
       featured.classList.add('work-card-featured');
 
-      const ctaCard = document.createElement('div');
-      ctaCard.className = 'works-more-card';
-      ctaCard.innerHTML = `
-        <p class="eyebrow">Галерея объектов</p>
-        <h3>Все фото и видео выполненных работ</h3>
-        <p class="works-more-desc">Смотрите реальные ролики и фотографии с квартир, складов и производственных объектов — всего материалов: <strong>${works.length}</strong>.</p>
-        <button type="button" class="btn orange works-open-all-btn">Открыть всю галерею (${works.length})</button>
-      `;
-
       const galleryDlg = ensureGalleryDialog(works);
-      ctaCard.querySelector('.works-open-all-btn').addEventListener('click', () => {
+      const openBtn = document.createElement('button');
+      openBtn.type = 'button';
+      openBtn.className = 'btn orange works-open-all-btn';
+      openBtn.textContent = `Наши работы (${works.length})`;
+      openBtn.addEventListener('click', () => {
         grid.querySelectorAll('video').forEach((v) => v.pause());
         galleryDlg.showModal();
         document.body.classList.add('dialog-open');
       });
 
-      grid.append(featured, ctaCard);
+      const worksSectionTop = document.querySelector('#works .section-top');
+      if (worksSectionTop) {
+        worksSectionTop.querySelectorAll('.works-open-all-btn').forEach((b) => b.remove());
+        worksSectionTop.append(openBtn);
+        grid.append(featured);
+      } else {
+        grid.append(openBtn, featured);
+      }
     })
     .catch(() => {
       grid.textContent = 'Не удалось загрузить работы. Обновите страницу или свяжитесь с нами.';
