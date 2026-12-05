@@ -348,8 +348,8 @@ class SovaHandler(SimpleHTTPRequestHandler):
             return
 
         length = int(self.headers.get('Content-Length', '0') or '0')
-        if length > 20 * 1024 * 1024:
-            self.send_json(400, {'ok': False, 'error': 'Файл превышает допустимый размер (20 МБ)'})
+        if length > 55 * 1024 * 1024:
+            self.send_json(400, {'ok': False, 'error': 'Файл превышает допустимый размер (55 МБ)'})
             return
         body = self.rfile.read(length)
         header_bytes = f'Content-Type: {ctype}\r\nMIME-Version: 1.0\r\n\r\n'.encode('utf-8')
@@ -377,7 +377,7 @@ class SovaHandler(SimpleHTTPRequestHandler):
         base = re.sub(r'[^a-zA-Z0-9_-]', '', os.path.splitext(raw_name)[0]) or f'photo-{int(time.time())}'
         keep_ext = fields.get('keepExtension') == '1'
         orig_ext = os.path.splitext(raw_name)[1].lstrip('.').lower()
-        target_ext = orig_ext if (keep_ext and orig_ext in ('webp', 'png', 'jpg', 'jpeg')) else 'webp'
+        target_ext = orig_ext if (keep_ext and orig_ext in ('webp', 'png', 'jpg', 'jpeg', 'mp4', 'webm')) else 'webp'
         fname = f'{base}.{target_ext}'
         dst = os.path.join(ASSETS_DIR, fname)
 

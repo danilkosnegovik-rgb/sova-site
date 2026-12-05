@@ -15,36 +15,55 @@ if (!is_dir($assetsDir) && !mkdir($assetsDir, 0755, true)) {
     sova_json_response(500, ['ok' => false, 'error' => 'Не удалось создать папку assets']);
 }
 
-if (!isset($_FILES['file']) || $_FILES['file']['error'] !== UPLOAD_ERR_OK) {
-    sova_json_response(400, ['ok' => false, 'error' => 'Файл не передан или повреждён']);
+if (!isset($_FILES['file'])) {
+    sova_json_response(400, ['ok' => false, 'error' => 'Файл не передан (возможно, превышен лимит post_max_size на хостинге)']);
+}
+if ($_FILES['file']['error'] !== UPLOAD_ERR_OK) {
+    $errCode = (int)$_FILES['file']['error'];
+    if ($errCode === UPLOAD_ERR_INI_SIZE || $errCode === UPLOAD_ERR_FORM_SIZE) {
+        sova_json_response(400, ['ok' => false, 'error' => 'Файл превышает лимит upload_max_filesize в настройках PHP хостинга']);
+    }
+    sova_json_response(400, ['ok' => false, 'error' => 'Ошибка загрузки файла (код ' . $errCode . ')']);
 }
 
 $file = $_FILES['file'];
-$maxSize = (int)($config['max_file_size'] ?? (15 * 1024 * 1024));
+$finfo = new finfo(FILEINFO_MIME_TYPE);
+$mime = $finfo->file($file['tmp_name']);
+
+$allowedImages = ['image/webp', 'image/jpeg', 'image/png', 'image/gif'];
+$allowedVideos = ['video/mp4', 'video/webm'];
+$isVideo = in_array($mime, $allowedVideos, true);
+$isImage = in_array($mime, $allowedImages, true);
+
+if (!$isImage && !$isVideo) {
+    sova_json_response(400, ['ok' => false, 'error' => 'Недопустимый формат файла: ' . $mime . '. Разрешены фото (WebP/JPG/PNG) и видео (MP4/WebM)']);
+}
+
+$maxImageSize = (int)($config['max_file_size'] ?? (15 * 1024 * 1024));
+$maxVideoSize = (int)($config['max_video_size'] ?? (50 * 1024 * 1024));
+$maxSize = $isVideo ? $maxVideoSize : $maxImageSize;
 if ($file['size'] > $maxSize) {
-    sova_json_response(400, ['ok' => false, 'error' => 'Файл превышает допустимый размер (15 МБ)']);
+    $limitMb = (int)round($maxSize / (1024 * 1024));
+    sova_json_response(400, ['ok' => false, 'error' => 'Файл превышает допустимый размер (' . $limitMb . ' МБ)']);
 }
 
 $rawName = (string)($_POST['filename'] ?? $file['name']);
 $baseName = preg_replace('/[^a-zA-Z0-9_-]/', '', pathinfo($rawName, PATHINFO_FILENAME));
 if ($baseName === '') {
-    $baseName = 'photo-' . time();
+    $baseName = ($isVideo ? 'video-' : 'photo-') . time();
 }
 
 $keepExt = ($_POST['keepExtension'] ?? '') === '1';
 $origExt = strtolower((string)pathinfo($rawName, PATHINFO_EXTENSION));
-$targetExt = ($keepExt && in_array($origExt, ['webp', 'png', 'jpg', 'jpeg'], true)) ? $origExt : 'webp';
+if ($isVideo) {
+    $targetExt = ($mime === 'video/webm' || $origExt === 'webm') ? 'webm' : 'mp4';
+} else {
+    $targetExt = ($keepExt && in_array($origExt, ['webp', 'png', 'jpg', 'jpeg'], true)) ? $origExt : 'webp';
+}
 $targetFilename = $baseName . '.' . $targetExt;
 $targetPath = $assetsDir . '/' . $targetFilename;
 
-$finfo = new finfo(FILEINFO_MIME_TYPE);
-$mime = $finfo->file($file['tmp_name']);
-$allowed = ['image/webp', 'image/jpeg', 'image/png', 'image/gif'];
-if (!in_array($mime, $allowed, true)) {
-    sova_json_response(400, ['ok' => false, 'error' => 'Недопустимый формат изображения: ' . $mime]);
-}
-
-if ($targetExt === 'webp' && $mime !== 'image/webp') {
+if (!$isVideo && $targetExt === 'webp' && $mime !== 'image/webp') {
     if (!function_exists('imagewebp')) {
         sova_json_response(500, ['ok' => false, 'error' => 'На сервере не включена поддержка WebP в PHP GD']);
     }

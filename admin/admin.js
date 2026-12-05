@@ -569,17 +569,27 @@ function renderWorksList() {
     const isVideo = (media.type || '').startsWith('video/');
 
     const previewHtml = isVideo
-      ? `<video controls preload="metadata" ${media.poster ? `poster="${media.poster}?t=${Date.now()}"` : ''} src="${media.url}"></video>`
+      ? (media.url
+          ? `<video controls preload="metadata" ${media.poster ? `poster="${media.poster}?t=${Date.now()}"` : ''} src="${media.url}"></video>`
+          : '<div class="preview-box"><span class="muted">Видео не загружено</span></div>')
       : (media.url ? `<img src="${media.url}?t=${Date.now()}" alt="">` : '<div class="preview-box"><span class="muted">Нет фото</span></div>');
+
+    const videoUploadHtml = isVideo
+      ? `<label>
+           <span>${media.url ? 'Заменить видео (MP4 / WebM)' : 'Загрузить видео (MP4 / WebM, до 50 МБ)'}</span>
+           <input type="file" accept="video/mp4,video/webm,.mp4,.webm" data-work-video-upload="${idx}">
+         </label>`
+      : '';
 
     item.innerHTML = `
       <div class="work-media-preview">
         ${previewHtml}
+        ${videoUploadHtml}
         <label>
           <span>${isVideo ? 'Заменить обложку (WebP)' : 'Загрузить фото (авто → WebP)'}</span>
           <input type="file" accept="image/*" data-work-upload="${idx}">
         </label>
-        <div class="file-meta">${isVideo ? `Видео: ${media.url}` : `Фото: ${media.url || 'не загружено'}`}</div>
+        <div class="file-meta">${isVideo ? `Видео: ${media.url || 'не загружено'}` : `Фото: ${media.url || 'не загружено'}`}</div>
       </div>
       <div>
         <div class="work-head">
@@ -667,6 +677,80 @@ function renderWorksList() {
       }
     });
   });
+
+  list.querySelectorAll('[data-work-video-upload]').forEach(input => {
+    input.addEventListener('change', async () => {
+      const i = Number(input.dataset.workVideoUpload);
+      const file = input.files[0];
+      if (!file) return;
+      if (file.size > 50 * 1024 * 1024) {
+        showToast('Видео превышает 50 МБ. Сожмите файл перед загрузкой.', 'error');
+        return;
+      }
+      try {
+        showToast(`Загрузка видео (${formatSize(file.size)})...`, 'info');
+        const ext = (file.name.toLowerCase().endsWith('.webm') || file.type === 'video/webm') ? 'webm' : 'mp4';
+        const mime = ext === 'webm' ? 'video/webm' : 'video/mp4';
+        const fname = `sova-video-${Date.now()}.${ext}`;
+        const savedPath = await uploadImageFile(file, fname, true);
+        const relPath = savedPath.replace(/^\/+/, '');
+
+        const work = worksState.works[i];
+        const existingPoster = (work.media && work.media[0] && work.media[0].poster) || '';
+        let posterPath = existingPoster;
+
+        if (!posterPath) {
+          try {
+            const posterBlob = await captureVideoPosterWebP(file);
+            if (posterBlob) {
+              const pName = `sova-poster-${Date.now()}.webp`;
+              const savedPoster = await uploadImageFile(posterBlob, pName, false);
+              posterPath = savedPoster.replace(/^\/+/, '');
+            }
+          } catch (_) {}
+        }
+
+        work.media = [{ key: fname, type: mime, url: relPath, poster: posterPath }];
+        renderWorksList();
+        showToast(`Видео загружено (${formatSize(file.size)}). Нажмите «Сохранить галерею».`, 'success');
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    });
+  });
+}
+
+function captureVideoPosterWebP(videoFile) {
+  return new Promise((resolve) => {
+    const url = URL.createObjectURL(videoFile);
+    const vid = document.createElement('video');
+    vid.muted = true;
+    vid.playsInline = true;
+    vid.preload = 'auto';
+    vid.src = url;
+    const cleanup = () => URL.revokeObjectURL(url);
+    vid.onerror = () => { cleanup(); resolve(null); };
+    vid.onloadeddata = () => {
+      try {
+        vid.currentTime = Math.min(1.5, Math.max(0.1, (vid.duration || 2) * 0.35));
+      } catch (_) {
+        cleanup(); resolve(null);
+      }
+    };
+    vid.onseeked = () => {
+      try {
+        const w = Math.min(1280, vid.videoWidth || 1280);
+        const h = Math.round(w * ((vid.videoHeight || 720) / (vid.videoWidth || 1280)));
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        c.getContext('2d').drawImage(vid, 0, 0, w, h);
+        c.toBlob(blob => { cleanup(); resolve(blob || null); }, 'image/webp', 0.82);
+      } catch (_) {
+        cleanup(); resolve(null);
+      }
+    };
+  });
 }
 
 function addNewWork() {
@@ -676,6 +760,17 @@ function addNewWork() {
     description: '',
     createdAt: new Date().toISOString(),
     media: [{ key: '', type: 'image/webp', url: '' }]
+  });
+  renderWorksList();
+}
+
+function addNewVideoWork() {
+  worksState.works.unshift({
+    id: crypto.randomUUID ? crypto.randomUUID() : `video-${Date.now()}`,
+    title: 'Новое видео',
+    description: '',
+    createdAt: new Date().toISOString(),
+    media: [{ key: '', type: 'video/mp4', url: '', poster: '' }]
   });
   renderWorksList();
 }
@@ -1020,6 +1115,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.getElementById('addWorkBtn').addEventListener('click', addNewWork);
+  document.getElementById('addVideoBtn').addEventListener('click', addNewVideoWork);
   document.getElementById('saveWorksBtn').addEventListener('click', async () => {
     try {
       await saveWorksToBackend();
