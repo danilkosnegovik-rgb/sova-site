@@ -41,6 +41,34 @@
           "poster": "assets/sova-production-poster.webp"
         }
       ]
+    },
+    {
+      "id": "d4e8a102-9b21-4c77-8f12-71ab55200101",
+      "title": "Комплексная уборка бытовки",
+      "description": "Очистка столов, полов, посуды, техники снаружи, умывальника с тумбой и химчистка ковров.",
+      "createdAt": "2026-12-05T22:55:00+03:00",
+      "media": [
+        {
+          "key": "sova-bytovka.mp4",
+          "type": "video/mp4",
+          "url": "assets/sova-bytovka.mp4",
+          "poster": "assets/sova-bytovka-poster.webp"
+        }
+      ]
+    },
+    {
+      "id": "e9f1b203-7c34-4d88-9a45-82bc66300202",
+      "title": "Химчистка ковров и мягкой мебели",
+      "description": "Глубокая экстракторная химчистка двух ковров, большого дивана и трёх кресел.",
+      "createdAt": "2026-12-05T22:56:00+03:00",
+      "media": [
+        {
+          "key": "sova-kovry-mebel.mp4",
+          "type": "video/mp4",
+          "url": "assets/sova-kovry-mebel.mp4",
+          "poster": "assets/sova-kovry-mebel-poster.webp"
+        }
+      ]
     }
   ]
 }
