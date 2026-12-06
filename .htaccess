@@ -1,7 +1,27 @@
 DirectoryIndex index.html
 Options -Indexes
+ErrorDocument 404 /404.html
 AddType video/mp4 .mp4
 AddType video/webm .webm
+
+# Единый канонический адрес https://sovakliningspb.ru/ (без www, без дубля /index.html)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Редирект HTTP -> HTTPS (с защитой от цикла за Nginx-прокси Sprinthost)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?sovakliningspb\.ru$ [NC]
+  RewriteRule ^(.*)$ https://sovakliningspb.ru/$1 [R=301,L]
+
+  # Редирект www.sovakliningspb.ru -> sovakliningspb.ru
+  RewriteCond %{HTTP_HOST} ^www\.sovakliningspb\.ru$ [NC]
+  RewriteRule ^(.*)$ https://sovakliningspb.ru/$1 [R=301,L]
+
+  # Редирект /index.html -> /
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ https://sovakliningspb.ru/ [R=301,L]
+</IfModule>
 
 # Защита секретов и служебных файлов
 <FilesMatch "(^\.env|^\.gitignore|server\.py|AGENTS\.md|\.bak$)">

@@ -1,0 +1,21 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /admin/
+Disallow: /.backups/
+Disallow: /.git/
+Disallow: /.agents/
+Disallow: /server.py
+
+User-agent: Yandex
+Allow: /
+Disallow: /admin.html
+Disallow: /admin/
+Disallow: /.backups/
+Disallow: /.git/
+Disallow: /.agents/
+Disallow: /server.py
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&gclid&fbclid /
+
+Host: https://sovakliningspb.ru
+Sitemap: https://sovakliningspb.ru/sitemap.xml
