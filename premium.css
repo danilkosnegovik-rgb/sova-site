@@ -874,3 +874,245 @@ dialog.service-dialog[open] {
   .hero-float-badges { position: static; margin-top: 12px; }
   .sova-zone-card ul { columns: 1; }
 }
+
+
+/* ==================== SERVICES VISUAL SPLIT (VARIANT 1) ==================== */
+.services.services-split {
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.services-band {
+  padding: 46px 0 54px;
+  scroll-margin-top: 24px;
+}
+
+.services-band--home {
+  background: #f7f2e9;
+  border-top: 1px solid #dfd3c0;
+  border-bottom: 4px solid #ee741f;
+}
+
+.services-band--biz {
+  background: linear-gradient(180deg, #075564 0%, #0b4956 100%);
+  color: #ffffff;
+  padding-top: 52px;
+  padding-bottom: 56px;
+}
+
+.band-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 12px 0 24px;
+}
+
+.band-head-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.band-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #d96414;
+}
+
+.services-band--biz .band-eyebrow {
+  color: #ffb87a;
+}
+
+.services-band .category-title {
+  margin: 0 !important;
+  font-family: 'Onest', Arial, sans-serif;
+  font-size: clamp(22px, 2.5vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  color: #075564;
+}
+
+.services-band--biz .category-title {
+  color: #ffffff;
+}
+
+.services-band--home .category-title span {
+  background: #ee741f;
+  color: #ffffff;
+}
+
+.services-band--biz .category-title span {
+  background: #ee741f;
+  color: #ffffff;
+}
+
+.band-jumps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.band-jump {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 15px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1.5px solid #075564;
+  color: #075564;
+  background: #ffffff;
+  transition: background 0.18s, color 0.18s, transform 0.18s;
+}
+
+.band-jump:hover {
+  background: #075564;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.band-jump.is-active {
+  background: #ee741f;
+  border-color: #ee741f;
+  color: #ffffff;
+}
+
+.band-b2b-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 15px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #e6f4f6;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+/* Crisp unified cards inside each band */
+.services-band--home .service-card {
+  background: #ffffff;
+  border: 1px solid #e3d3bf;
+  border-top: 4px solid #ee741f;
+  box-shadow: 0 10px 24px -16px rgba(98, 52, 16, 0.22);
+}
+
+.services-band--biz .service-card {
+  background: #f5fafa;
+  color: #123c45;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-top: 4px solid #ee741f;
+  box-shadow: 0 14px 28px -16px rgba(0, 20, 26, 0.45);
+}
+
+.services-band--biz .pricing-terms {
+  margin-top: 26px;
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  color: #e2f1f3;
+}
+
+.services-band--biz .pricing-terms strong {
+  color: #ffffff;
+}
+
+.services-band--biz .pricing-terms p {
+  margin: 0 0 6px;
+  color: #d8ecee;
+}
+
+.services-band--biz .pricing-terms p:last-child {
+  margin-bottom: 0;
+}
+
+.services-band--biz details.additional {
+  margin-top: 16px;
+  color: #d8ecee;
+}
+
+.services-band--biz details.additional summary {
+  color: #ffb87a;
+  font-weight: 700;
+}
+
+.services-band--biz details.additional p {
+  color: #e2f1f3;
+}
+
+/* Mobile polish (< 780px) — clean reading & zero cramping */
+@media (max-width: 780px) {
+  .services-band {
+    padding: 28px 0 34px;
+  }
+  .services-band--biz {
+    padding-top: 32px;
+    padding-bottom: 36px;
+  }
+  .band-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 8px 0 18px;
+  }
+  .services-band .category-title {
+    font-size: 21px;
+  }
+  .band-jumps {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .band-jump {
+    width: 100%;
+    padding: 10px 8px;
+    font-size: 12px;
+    text-align: center;
+  }
+  .band-b2b-badge {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+  .services-band--biz .pricing-terms {
+    padding: 14px 15px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 520px) {
+  .services-band .compact-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .services-band .service-card {
+    padding: 18px 16px;
+  }
+  .services-band .service-card h3 {
+    font-size: 21px;
+  }
+  .services-band .service-card p {
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .services-band .card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .services-band .detail-button {
+    width: auto;
+    margin-top: 0;
+    padding: 10px 18px;
+  }
+}
