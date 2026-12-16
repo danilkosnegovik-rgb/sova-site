@@ -1,0 +1,129 @@
+/* ==========================================================================
+   С·О·В·А — Новогоднее оформление (отдельный модуль, легко отключить после праздников)
+   Чтобы вернуть обычный вид сайта:
+   1. Удалите подключение newyear.css и newyear.js из index.html
+   2. Верните assets/hero.webp и assets/hero-mobile-centered.webp в <picture>
+   ========================================================================== */
+
+/* Идеальная посадка бархатной шапочки на герое (ПК и мобильный) */
+.hero-art {
+  background: #ede5d8 !important;
+}
+.hero-art img {
+  object-fit: cover !important;
+  object-position: center 12% !important;
+}
+@media (max-width: 780px) {
+  .hero-art img {
+    object-fit: contain !important;
+    object-position: center center !important;
+  }
+}
+
+/* Тонкая тёплая гирлянда по верхнему краю экрана */
+.ny-garland-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 22px;
+  pointer-events: none;
+  z-index: 40;
+  overflow: hidden;
+}
+.ny-garland-bar svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.ny-bulb {
+  animation: nyTwinkle 3.4s ease-in-out infinite;
+}
+.ny-bulb:nth-child(odd) {
+  animation-delay: -1.7s;
+}
+@keyframes nyTwinkle {
+  0%, 100% { opacity: 0.95; }
+  50% { opacity: 0.48; }
+}
+
+/* Лёгкий плавный снег по всей странице (не мешает кликам) */
+.ny-snow-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 35;
+  overflow: hidden;
+}
+.ny-flake {
+  position: absolute;
+  top: -28px;
+  color: #075564;
+  opacity: 0.20;
+  font-family: Arial, sans-serif;
+  line-height: 1;
+  user-select: none;
+  will-change: transform;
+  animation: nyFall linear infinite;
+}
+.ny-flake--warm {
+  color: #ee741f;
+  opacity: 0.22;
+}
+.ny-flake--light {
+  color: #ffffff;
+  opacity: 0.72;
+  text-shadow: 0 1px 4px rgba(7, 85, 100, 0.28);
+}
+@keyframes nyFall {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(14px, 52vh, 0) rotate(120deg);
+  }
+  100% {
+    transform: translate3d(-8px, 108vh, 0) rotate(240deg);
+  }
+}
+
+/* Аккуратные векторные ёлочные шары в углу тёмной секции бизнеса и контактов (только ПК) */
+.services-band--biz,
+.contact {
+  position: relative;
+  overflow: hidden;
+}
+.ny-baubles-corner {
+  position: absolute;
+  top: 0;
+  right: 28px;
+  width: 104px;
+  height: 112px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.92;
+}
+.ny-baubles-corner--left {
+  right: auto;
+  left: 24px;
+  transform: scaleX(-1);
+}
+
+@media (max-width: 900px) {
+  .ny-baubles-corner {
+    display: none;
+  }
+  .ny-garland-bar {
+    height: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ny-flake,
+  .ny-bulb {
+    animation: none !important;
+  }
+  .ny-snow-layer {
+    display: none;
+  }
+}

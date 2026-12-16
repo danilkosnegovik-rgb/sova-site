@@ -9,6 +9,8 @@ $includeFiles = @(
   'index.html',
   'refresh.css',
   'premium.css',
+  'newyear.css',
+  'newyear.js',
   'fonts.css',
   'gallery.js',
   'services.js',
