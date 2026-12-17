@@ -55,7 +55,7 @@
     },
     'detail-facade':     { name: 'Очистка фасадов',        rate: 40,  group: 'business', defaultArea: 350, maxArea: 5000 },
     'detail-autoservice':{ name: 'Автосервисы',            rate: 80,  group: 'business', defaultArea: 250, maxArea: 3000 },
-    'detail-concrete':   { name: 'Роторная очистка пола',  rate: 80,  group: 'business', defaultArea: 300, maxArea: 5000 }
+    'detail-concrete':   { name: 'Роторная очистка пола',  rate: 110, group: 'business', defaultArea: 300, maxArea: 5000 }
   };
 
   const formatRub = (n) => `${Math.round(n).toLocaleString('ru-RU')} ₽`;
