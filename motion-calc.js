@@ -118,9 +118,13 @@
         if (progressBar) {
           progressBar.style.strokeDashoffset = (circumference * (1 - ratio)).toFixed(1);
         }
-        if (heroImg && y < 900) {
-          const zoom = 1 + Math.min(0.18, (y / 700) * 0.18);
-          heroImg.style.transform = `scale(${zoom.toFixed(3)})`;
+        if (heroImg) {
+          if (window.innerWidth > 780 && y < 900) {
+            const zoom = 1 + Math.min(0.18, (y / 700) * 0.18);
+            heroImg.style.transform = `scale(${zoom.toFixed(3)})`;
+          } else if (window.innerWidth <= 780) {
+            heroImg.style.transform = '';
+          }
         }
         ticking = false;
       });

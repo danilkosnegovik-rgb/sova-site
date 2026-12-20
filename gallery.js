@@ -2,6 +2,24 @@
   const grid = document.getElementById('works-grid');
   if (!grid) return;
 
+  // Сброс масштаба на мобильных браузерах после выхода из полноэкранного видео
+  let vpTimer = null;
+  function resetMobileViewportZoom() {
+    if (document.fullscreenElement || document.webkitFullscreenElement) return;
+    const meta = document.querySelector('meta[name="viewport"]');
+    if (!meta) return;
+    const base = 'width=device-width,initial-scale=1';
+    meta.setAttribute('content', base + ',maximum-scale=1');
+    if (vpTimer) clearTimeout(vpTimer);
+    vpTimer = setTimeout(() => {
+      meta.setAttribute('content', base);
+      window.scrollTo(0, window.scrollY);
+    }, 320);
+  }
+  document.addEventListener('fullscreenchange', resetMobileViewportZoom);
+  document.addEventListener('webkitfullscreenchange', resetMobileViewportZoom);
+  window.addEventListener('orientationchange', () => setTimeout(resetMobileViewportZoom, 120));
+
   function buildWorkCard(work) {
     const card = document.createElement('article');
     card.className = 'work-card';
@@ -15,6 +33,9 @@
         el.controls = true;
         el.preload = 'metadata';
         el.playsInline = true;
+        el.setAttribute('playsinline', '');
+        el.setAttribute('webkit-playsinline', '');
+        el.addEventListener('webkitendfullscreen', resetMobileViewportZoom);
         if (item.poster) el.poster = item.poster;
       } else {
         el.alt = work.title || 'Выполненная работа С·О·В·А';

@@ -7,16 +7,44 @@
 
 /* Идеальная посадка бархатной шапочки на герое (ПК и мобильный) */
 .hero-art {
-  background: #ede5d8 !important;
+  background: #f2ebe0 !important;
 }
 .hero-art img {
   object-fit: cover !important;
   object-position: center 12% !important;
 }
 @media (max-width: 780px) {
+  .hero-art {
+    height: auto !important;
+    aspect-ratio: auto !important;
+    overflow: hidden !important;
+    background: #f2ebe0 !important;
+  }
+  .hero-art picture {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto !important;
+    aspect-ratio: 4 / 3;
+    border-radius: 0 !important;
+    overflow: hidden;
+  }
+  .hero-art picture::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 36px;
+    background: linear-gradient(to bottom, rgba(242, 235, 224, 0), #f2ebe0);
+    pointer-events: none;
+  }
   .hero-art img {
-    object-fit: contain !important;
-    object-position: center center !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center 15% !important;
+    transform: none !important;
   }
 }
 

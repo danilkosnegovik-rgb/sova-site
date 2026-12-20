@@ -34,10 +34,15 @@ dialog::-webkit-scrollbar,
 html {
   overflow-x: clip;
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 body {
   font-family: var(--font-body);
   overflow-x: clip;
+  max-width: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   background:
     radial-gradient(900px 520px at 88% 6%, rgba(238, 116, 31, 0.07), transparent 62%),
     radial-gradient(840px 520px at 10% 18%, rgba(7, 85, 100, 0.06), transparent 60%),
@@ -871,7 +876,7 @@ dialog.service-dialog[open] {
   .sova-calc-grid.mob-show-extras .sova-calc-box { display: none; }
   .sova-extras-scroll { max-height: 54dvh; }
 
-  .hero-float-badges { position: static; margin-top: 12px; }
+  .hero-float-badges { position: static; margin-top: 0; padding: 10px 12px 12px; }
   .sova-zone-card ul { columns: 1; }
 }
 
@@ -1078,6 +1083,10 @@ dialog.service-dialog[open] {
     padding: 10px 8px;
     font-size: 12px;
     text-align: center;
+  }
+  .band-jump-arrow,
+  .back-to-top {
+    display: none !important;
   }
   .band-b2b-badge {
     font-size: 12px;
