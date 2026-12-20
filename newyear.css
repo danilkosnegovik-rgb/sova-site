@@ -25,7 +25,7 @@
     display: block;
     width: 100%;
     height: auto !important;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 10 / 7;
     border-radius: 0 !important;
     overflow: hidden;
   }
@@ -35,16 +35,17 @@
     left: 0;
     right: 0;
     bottom: 0;
-    height: 36px;
+    height: 28px;
     background: linear-gradient(to bottom, rgba(242, 235, 224, 0), #f2ebe0);
     pointer-events: none;
+    z-index: 1;
   }
   .hero-art img {
     width: 100% !important;
     height: 100% !important;
     object-fit: cover !important;
-    object-position: center 15% !important;
-    transform: none !important;
+    object-position: center 0% !important;
+    transform-origin: center 48% !important;
   }
 }
 
