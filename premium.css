@@ -96,6 +96,32 @@ nav {
 .brand {
   position: relative;
 }
+.brand b .sova-dot::after {
+  content: '·';
+}
+.hero-name {
+  gap: 0 !important;
+}
+.hero-name .sova-l {
+  color: #075564 !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+  display: inline-flex;
+  align-items: center;
+}
+.hero-name .sova-dot::after {
+  content: '·';
+  color: #ee741f;
+  font-size: 28px;
+  line-height: 1;
+  margin: 0 7px;
+}
+@media (max-width: 780px) {
+  .hero-name .sova-dot::after {
+    font-size: 24px;
+    margin: 0 6px;
+  }
+}
 .brand-owl-ring {
   position: relative;
   width: 54px;
