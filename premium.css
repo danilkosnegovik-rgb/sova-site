@@ -1151,3 +1151,21 @@ dialog.service-dialog[open] {
     padding: 10px 18px;
   }
 }
+
+.footer-seo-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 12.5px;
+}
+.footer-seo-links a {
+  color: #d6eaed;
+  text-decoration: none;
+}
+.footer-seo-links a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
